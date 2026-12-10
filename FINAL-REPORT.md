@@ -34,3 +34,7 @@ flowchart TB
 ```
 
 Dashboards and search read from the local database. The assistant can look up permitted data through server-side tools. Calendar changes go through server-side permission checks and require approval by default.
+
+## Demo
+
+*Demo video or GIF coming soon.*
