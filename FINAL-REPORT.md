@@ -39,8 +39,6 @@ Dashboards and search read from the local database. The assistant can look up pe
 
 https://github.com/user-attachments/assets/f3a3fbb5-d800-4a43-81bb-6c5fdb1beab8
 
-[Watch the Better Assistant demo on YouTube](https://youtu.be/wyV7Iaht74w)
-
 ## Key learnings
 
 1. **AI-driven development can create a lot of slop.** My goal was to build something quickly without spending too much time looking at the code. I’m happy with what I built, but I left parts of the system design underdeveloped. As I added features, I realized that some of my earlier specs were too vague, which made the system harder to extend. I’ll need to spend some time cleaning up the code structure so it’s easier to read and work with.
