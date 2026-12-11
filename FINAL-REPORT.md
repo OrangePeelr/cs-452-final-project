@@ -37,7 +37,9 @@ Dashboards and search read from the local database. The assistant can look up pe
 
 ## Demo
 
-*Demo video or GIF coming soon.*
+[![Watch the Better Assistant demo on YouTube](https://i.ytimg.com/vi/wyV7Iaht74w/hqdefault.jpg)](https://youtu.be/wyV7Iaht74w)
+
+[Watch the Better Assistant demo on YouTube](https://youtu.be/wyV7Iaht74w)
 
 ## Key learnings
 
