@@ -1,5 +1,7 @@
 # Better Assistant Final Report
 
+[Time report](PROJECT-LOG.md) · [Original proposal](db_project_proposal.md)
+
 ## Project summary
 
 Better Assistant is a private place to keep track of your assignments, emails, and calendar. Set up automations, ask it questions about your stuff, and see what’s most important at a glance on dashboards you can customize.
@@ -7,8 +9,6 @@ Better Assistant is a private place to keep track of your assignments, emails, a
 ## Demo
 
 https://github.com/user-attachments/assets/f3a3fbb5-d800-4a43-81bb-6c5fdb1beab8
-
-[Time report](PROJECT-LOG.md) · [Original proposal](db_project_proposal.md)
 
 ## Why I built it
 
