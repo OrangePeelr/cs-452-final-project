@@ -49,6 +49,37 @@ flowchart TB
 
 Dashboards and search read from the local database. The assistant can look up permitted data through server-side tools. Calendar changes go through server-side permission checks and require approval by default.
 
+### Calendar approval flow
+
+```mermaid
+sequenceDiagram
+    actor Owner
+    participant Web as Better Assistant web app
+    participant API as Assistant API
+    participant Worker as DBOS worker
+    participant Calendar as Google Calendar
+
+    Owner->>Web: Ask the assistant to add an event
+    Web->>API: Send chat request
+    API-->>Web: Return proposed calendar change
+    Web-->>Owner: Show event details for review
+
+    alt Owner approves
+        Owner->>Web: Approve the change
+        Web->>API: Submit approval
+        API->>Worker: Queue the calendar action
+        Worker->>Calendar: Send the event creation request
+        Calendar-->>Worker: Return the result
+        Worker->>Worker: Save the action result
+        Web->>API: Request the latest action status
+        API-->>Web: Return the action status
+    else Owner rejects
+        Owner->>Web: Reject the change
+        Web->>API: Submit rejection
+        API-->>Web: Confirm rejection
+    end
+```
+
 ## Failover, scaling, performance, authentication, and concurrency
 
 I built this to run for one owner on one machine, so I haven’t set up horizontal scaling, automatic failover, or automated backups. If a container stops unexpectedly, Docker can restart it, and PostgreSQL keeps its data on a persistent volume. DBOS stores workflow state in PostgreSQL so the worker can recover pending work after a restart. If the host goes down, the app is unavailable until I bring it back up. Dashboards and search read from the local database, and PostgreSQL has full-text indexes for assignment and source-item search. The web app is behind private Tailscale HTTPS and has its own owner password and session cookie. The worker runs one ingestion job at a time and up to two jobs in each of the pipeline and action queues. PostgreSQL also prevents two imports for the same Canvas or Google connection from being queued or running at the same time.
