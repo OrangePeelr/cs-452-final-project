@@ -38,3 +38,9 @@ Dashboards and search read from the local database. The assistant can look up pe
 ## Demo
 
 *Demo video or GIF coming soon.*
+
+## Key learnings
+
+1. **AI-driven development can create a lot of slop.** My goal was to build something quickly without spending too much time looking at the code. I’m happy with what I built, but I left parts of the system design underdeveloped. As I added features, I realized that some of my earlier specs were too vague, which made the system harder to extend. I’ll need to spend some time cleaning up the code structure so it’s easier to read and work with.
+2. **Docker can save a lot of time.** I used three separate Docker containers for this project. That made it easy to deploy different versions of the code with separate database configurations.
+3. **Agent-driven development is pretty cool.** I experimented with relying more heavily on agents, which helped me iterate faster. It still took time to get everything working the way I wanted. I spent most of that time refining the app to match my taste and describing more clearly how it should behave.
