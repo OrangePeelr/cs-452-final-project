@@ -8,6 +8,8 @@ Better Assistant is a private place to keep track of your assignments, emails, a
 
 https://github.com/user-attachments/assets/f3a3fbb5-d800-4a43-81bb-6c5fdb1beab8
 
+[Time report](PROJECT-LOG.md) · [Original proposal](db_project_proposal.md)
+
 ## Why I built it
 
 I like being able to ask an AI assistant a quick question, but I don’t feel comfortable connecting my bank account or sharing my grades with the companies offering those assistants. I wanted a privacy-focused, self-hosted version where I could choose where my data is sent and how it’s stored. I also wanted a dashboard because sometimes it’s easier to glance at a chart, graph, or snippet than to ask a chatbot every time.
