@@ -44,3 +44,19 @@ Dashboards and search read from the local database. The assistant can look up pe
 1. **AI-driven development can create a lot of slop.** My goal was to build something quickly without spending too much time looking at the code. I’m happy with what I built, but I left parts of the system design underdeveloped. As I added features, I realized that some of my earlier specs were too vague, which made the system harder to extend. I’ll need to spend some time cleaning up the code structure so it’s easier to read and work with.
 2. **Docker can save a lot of time.** I used three separate Docker containers for this project. That made it easy to deploy different versions of the code with separate database configurations.
 3. **Agent-driven development is pretty cool.** I experimented with relying more heavily on agents, which helped me iterate faster. It still took time to get everything working the way I wanted. I spent most of that time refining the app to match my taste and describing more clearly how it should behave.
+
+## How Better Assistant uses AI
+
+Better Assistant uses AI as a chat assistant that I can talk to through web chat or iMessage. Pipelines can also use general-purpose classifier models like Jev. For my backend, I used Azure AI Foundry to host the LLM, and I mostly used Terra 6.2.
+
+## How I used AI to build it
+
+I experimented with relying more heavily on agents, which helped me iterate faster. I used T3 Code to spin up different sub-agents and quickly try different models. I mostly used Codex, along with DeepSeek Flash 4.1 through OpenCode. It still took time to get everything working the way I wanted. I spent most of that time refining the app to match my taste and describing more clearly how it should behave. When I left those details vague, it made the code harder to build on later.
+
+## Why I built it
+
+I like being able to ask an AI assistant a quick question, but I don’t feel comfortable connecting my bank account or sharing my grades with the companies offering those assistants. I wanted a privacy-focused, self-hosted version where I could choose where my data is sent and how it’s stored. I also wanted a dashboard because sometimes it’s easier to glance at a chart, graph, or snippet than to ask a chatbot every time.
+
+## Failover, scaling, performance, authentication, and concurrency
+
+I built this to run for one owner on one machine, so I haven’t set up horizontal scaling, automatic failover, or automated backups. If a container stops unexpectedly, Docker can restart it, and PostgreSQL keeps its data on a persistent volume. DBOS stores workflow state in PostgreSQL so the worker can recover pending work after a restart. If the host goes down, the app is unavailable until I bring it back up. Dashboards and search read from the local database, and PostgreSQL has full-text indexes for assignment and source-item search. The web app is behind private Tailscale HTTPS and has its own owner password and session cookie. The worker runs one ingestion job at a time and up to two jobs in each of the pipeline and action queues. PostgreSQL also prevents two imports for the same Canvas or Google connection from being queued or running at the same time.
